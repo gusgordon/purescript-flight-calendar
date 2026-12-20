@@ -1,0 +1,76 @@
+{
+  "transfer": {
+    "legs": [
+      {
+        "segments": [
+          {
+            "departure_airport": "SEA",
+            "departure_time_utc": "2027-11-07T00:00:00Z",
+            "departure_timezone": "America/Los_Angeles",
+            "arrival_airport": "LHR",
+            "arrival_time_utc": "2027-11-07T09:20:00Z",
+            "arrival_timezone": "Europe/London",
+            "marketing_carrier_code": "ZZ",
+            "flight_number": "007"
+          },
+          {
+            "departure_airport": "LGW",
+            "departure_time_utc": "2027-11-07T14:05:00Z",
+            "departure_timezone": "Europe/London",
+            "arrival_airport": "CDG",
+            "arrival_time_utc": "2027-11-07T15:15:00Z",
+            "arrival_timezone": "Europe/Paris",
+            "marketing_carrier_code": "ZZ",
+            "flight_number": "012"
+          }
+        ]
+      }
+    ]
+  },
+  "returnTrip": {
+    "outbound": {
+      "segments": [
+        {
+          "departure_airport": "SFO",
+          "departure_time_utc": "2027-05-01T05:30:00Z",
+          "departure_timezone": "America/Los_Angeles",
+          "arrival_airport": "JFK",
+          "arrival_time_utc": "2027-05-01T10:35:00Z",
+          "arrival_timezone": "America/New_York",
+          "marketing_carrier_code": "ZZ",
+          "flight_number": "198"
+        }
+      ]
+    },
+    "inbound": {
+      "segments": [
+        {
+          "departure_airport": "JFK",
+          "departure_time_utc": "2027-05-06T17:00:00Z",
+          "departure_timezone": "America/New_York",
+          "arrival_airport": "SFO",
+          "arrival_time_utc": "2027-05-06T23:10:00Z",
+          "arrival_timezone": "America/Los_Angeles",
+          "marketing_carrier_code": "ZZ",
+          "flight_number": "199"
+        }
+      ]
+    }
+  },
+  "dateLine": {
+    "outbound": {
+      "segments": [
+        {
+          "departure_airport": "HND",
+          "departure_time_utc": "2027-11-14T15:15:00Z",
+          "departure_timezone": "Asia/Tokyo",
+          "arrival_airport": "HNL",
+          "arrival_time_utc": "2027-11-14T22:35:00Z",
+          "arrival_timezone": "Pacific/Honolulu",
+          "marketing_carrier_code": "ZZ",
+          "flight_number": "432"
+        }
+      ]
+    }
+  }
+}

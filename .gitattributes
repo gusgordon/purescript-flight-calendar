@@ -1,0 +1,3 @@
+*.ics -text
+docs/flight.js linguist-generated=true
+docs/licenses.txt linguist-generated=true

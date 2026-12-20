@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Flight itinerary to calendar (.ics) · Ignav</title>
+  <meta name="description" content="Preview airport-local and UTC times, then download one tentative calendar event per flight. Try three sample itineraries or paste an Ignav flight search result.">
+  <link rel="canonical" href="https://gusgordon.github.io/purescript-flight-calendar/">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="flight.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Flight itinerary to calendar","url":"https://gusgordon.github.io/purescript-flight-calendar/","operatingSystem":"Any","applicationCategory":"TravelApplication","browserRequirements":"JavaScript","description":"Convert selected flight segments into tentative iCalendar events in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Ignav","url":"https://ignav.com/"}}</script>
+  <script defer src="flight.js"></script>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand"><img src="mark.svg" alt="" width="36" height="36">Flight calendar <span>by <a href="https://ignav.com/">Ignav</a></span></div>
+      <nav aria-label="Project"><a href="https://ignav.com/docs/response-format">API fields</a><a href="https://github.com/gusgordon/purescript-flight-calendar">Source ↗</a></nav>
+    </div>
+  </header>
+  <main>
+    <h1>Turn flights into a calendar file</h1>
+    <p class="intro">Check the times, then save one tentative event per flight. Works entirely in this browser.</p>
+    <noscript>Enable JavaScript to preview the flights and create a calendar.</noscript>
+    <div class="workspace">
+      <section class="controls" aria-labelledby="choice-title">
+        <h2 id="choice-title">Choose an itinerary</h2>
+        <fieldset class="mode">
+          <legend>Itinerary source</legend>
+          <label><input type="radio" name="source" value="sample" checked><span>Examples</span></label>
+          <label><input type="radio" name="source" value="paste"><span>Paste JSON</span></label>
+        </fieldset>
+        <div id="samples">
+          <fieldset class="routes">
+            <legend>Sample trips</legend>
+            <label><input type="radio" name="sample" value="transfer" checked><span><strong>Seattle to Paris</strong><small>Change airports in London</small></span></label>
+            <label><input type="radio" name="sample" value="returnTrip"><span><strong>San Francisco to New York</strong><small>Overnight flight and a return</small></span></label>
+            <label><input type="radio" name="sample" value="dateLine"><span><strong>Tokyo to Honolulu</strong><small>Arrive on the previous local date</small></span></label>
+          </fieldset>
+          <p class="hint">These are fictional schedules. <button class="plain" id="edit" type="button">Edit this sample</button></p>
+        </div>
+        <div id="paste" hidden>
+          <label for="json">Selected itinerary or search response</label>
+          <textarea id="json" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" rows="8" placeholder='{"legs": [{"segments": [ … ]}]}'></textarea>
+          <div id="pick" hidden><label for="choice">Which itinerary?</label><select id="choice"></select></div>
+          <div class="hint"><button type="button" class="plain" id="clear">Clear input</button> · Use flight data only. Omit API keys, personal details and booking codes.</div>
+        </div>
+      </section>
+      <section class="ticket" aria-labelledby="preview-title">
+        <div class="ticket-top">
+          <h2 id="preview-title">Preview</h2>
+          <fieldset class="clock">
+            <legend>Display times in</legend>
+            <label><input type="radio" name="clock" value="local" checked><span>Airport time</span></label>
+            <label><input type="radio" name="clock" value="utc"><span>UTC</span></label>
+          </fieldset>
+        </div>
+        <div class="content">
+          <div id="feedback" role="status" aria-live="polite"></div>
+          <div id="flights"></div>
+          <div id="export" hidden>
+            <div class="stub">
+              <p id="explanation">Tentative events leave your calendar free. Your calendar app may display them in a different time zone.</p>
+              <a class="save" id="save" download="flights.ics"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download .ics</a>
+            </div>
+            <details id="inspect"><summary>View calendar text</summary><pre id="raw"></pre></details>
+          </div>
+        </div>
+      </section>
+    </div>
+    <aside class="notes" aria-label="Export details">
+      <div>
+        <h3>Planning your trip</h3>
+        <p>Import the file into a calendar app that supports iCalendar. The file contains flight times only. Allow extra time to transfer between airports and check the confirmed schedule before traveling.</p>
+      </div>
+      <div>
+        <h3>Building a travel app</h3>
+        <p>Use a result from an <a href="https://ignav.com/docs/search">exact flight search</a>. Both UTC timestamps are required on every segment. Prices and booking IDs stay out of the file.</p>
+      </div>
+    </aside>
+    <footer><a href="https://github.com/gusgordon/purescript-flight-calendar#readme">PureScript library</a><span> · </span><a href="licenses.txt">Licenses</a></footer>
+  </main>
+  <template id="segment">
+    <article>
+      <div class="line">
+        <div><b class="from"></b><strong class="dep"></strong><small class="date-a"></small></div>
+        <div class="trail"><small class="number"></small><div class="path"><svg width="22" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10.5h-6l-6-9H6l3 9H5l-2.5-3H1l1 4.5-1 4.5h1.5l2.5-3h4l-3 9h3l6-9h6a1.5 1.5 0 1 0 0-3" fill="currentColor"/></svg></div><small class="duration"></small></div>
+        <div><b class="to"></b><strong class="arr"></strong><small class="date-b"></small></div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
